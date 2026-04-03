@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>알록달록 무지개 구구단 🐤</title>
+    <!-- 귀여운 한글 폰트 'Jua' 로드 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <!-- Confetti 효과 라이브러리 -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <header>
+            <h1 class="bounce-text">🌈 알록달록 무지개 구구단 🐤</h1>
+            <nav class="tabs">
+                <button id="tab-learn" class="tab-btn active" onclick="appContext.switchTab('learn')">📖 구구단 놀이</button>
+                <button id="tab-game" class="tab-btn" onclick="appContext.switchTab('game')">🎮 구구단 퀴즈방</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- 학습 모드 화면 -->
+            <section id="view-learn" class="view active">
+                <h2 class="subtitle">몇 단을 재밌게 가지고 놀까요? 🤔</h2>
+                <div class="dan-selector">
+                    <!-- 2단부터 9단까지의 선택 버튼이 자바스크립트로 생성됩니다 -->
+                </div>
+                <div id="learning-board" class="learning-board hidden">
+                    <!-- 구구단 내용이 표시됩니다 -->
+                </div>
+            </section>
+
+            <!-- 게임 모드 화면 -->
+            <section id="view-game" class="view hidden">
+                <div class="game-header">
+                    <div class="score-pill">✨ 점수: <span id="score-display">0</span>점</div>
+                    <div class="combo-pill hidden" id="combo-display">🔥 2 COMBO!</div>
+                </div>
+
+                <div id="game-playground" class="game-playground">
+                    <div id="quiz-box" class="quiz-box">
+                        <span id="quiz-question">시작 버튼을 눌러주세요!</span>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <button id="btn-start-game" class="btn-mega btn-action" onclick="appContext.startGame()">▶️ 퀴즈 시작하기!</button>
+                    
+                    <div id="answer-input-zone" class="answer-zone hidden">
+                        <input type="number" id="answer-input" placeholder="정답은?" onkeypress="appContext.handleEnterKey(event)" disabled>
+                        <button id="btn-submit-answer" class="btn-mega btn-submit" onclick="appContext.submitAnswer()">확인!</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>초등학생 친구들을 위한 즐거운 구구단 놀이터! 🎉</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
